@@ -66,7 +66,7 @@ export const ContactSection = () => {
                     <a 
                       className="text-muted-foreground hover:text-primary transition-colors"
                     > 
-                      Frederiksberg, Denmark
+                      Stevns, Denmark
                     </a>
                   </div>
                 </div>
