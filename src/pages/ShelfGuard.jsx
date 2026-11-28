@@ -16,6 +16,39 @@ const ScreenshotPlaceholder = ({ label }) => {
   );
 };
 
+const createItemExample = `curl -X POST http://localhost:3000/api/inventory \\
+  -H "Content-Type: application/json" \\
+  -d '{"name": "Stapler", "sku": "STP-60001", "stock": 12, "category": "Office"}'`;
+
+const receiveStockExample = `curl -X POST http://localhost:3000/api/inventory/<item-id>/receive \\
+  -H "Content-Type: application/json" \\
+  -d '{"quantity": 5}'`;
+
+const seedItemExample = `// prisma/seed.ts, inside the items array
+{
+  name: 'Stapler',
+  sku: 'STP-60001',
+  category: 'Office',
+  stock: 12,
+  suppliers: [{ name: 'OfficeMax', leadTimeDays: 4 }],
+},`;
+
+const schemaExample = `model Supplier {
+  id              String        @id @default(cuid())
+  name            String        @db.VarChar(255)
+  leadTimeDays    Int           @default(0)
+  inventoryItemId String
+  inventoryItem   InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
+}`;
+
+const CodeBlock = ({ children }) => {
+  return (
+    <pre className="overflow-x-auto rounded-xl border border-border bg-card p-4 text-sm">
+      <code>{children}</code>
+    </pre>
+  );
+};
+
 export const ShelfGuardProject = () => {
   return (
     <div className="min-h-screen bg-background text-foreground px-4 py-12">
@@ -44,6 +77,7 @@ export const ShelfGuardProject = () => {
           </p>
 
           <div className="flex flex-wrap gap-4 pt-2">
+            {/* TODO: replace "#" with the GitHub repository link. */}
             <a
               href="https://github.com/AditFadhillah/ShelfGuard"
               target="_blank"
@@ -126,6 +160,11 @@ export const ShelfGuardProject = () => {
               least one is required. Submit stays disabled while the form is invalid,
               the SKU check is running, or a save is in progress.
             </p>
+            <img
+              src="/Fadhillah-Portfolio/images/shelfguard/SKUtest.png"
+              alt="Add item form showing the 'SKU already exists' error"
+              className="w-full rounded-lg border border-border"
+            />
           </div>
 
           <div className="space-y-3">
@@ -136,7 +175,7 @@ export const ShelfGuardProject = () => {
               then adds the quantity to the item's stock.
             </p>
             <img
-              src="/Fadhillah-Portfolio/images/shelfguard/ReceiveDelivery .png"
+              src="/Fadhillah-Portfolio/images/shelfguard/ReceiveDelivery%20.png"
               alt="Receive delivery page with the new stock level preview"
               className="w-full rounded-lg border border-border"
             />
@@ -168,6 +207,7 @@ export const ShelfGuardProject = () => {
             in-memory mock backend after a short delay. Because of this, swapping in a
             real server later would not require changing the services.
           </p>
+          {/* <ScreenshotPlaceholder label="Architecture diagram: components, services, interceptors, mock backend" /> */}
         </section>
 
         <section className="space-y-4">
@@ -178,6 +218,53 @@ export const ShelfGuardProject = () => {
             <li>Running an asynchronous SKU check without sending a request on every keystroke.</li>
             <li>Faking a backend inside an interceptor, including error responses and a role check, so the services behave like they talk to a real API.</li>
           </ul>
+        </section>
+
+        <section className="space-y-6">
+          <h2 className="text-2xl font-bold">Adding New Data to the Backend</h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Data lives in PostgreSQL and is accessed through Prisma. There are three
+            ways to add records, depending on whether you want a one-off entry, a
+            repeatable dataset, or a new field.
+          </p>
+
+          <div className="space-y-3">
+            <h3 className="text-xl font-semibold">1. Through the REST API</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Start the server with <code>npm run start:server</code>, then send a POST
+              request. The server returns 201 on success, 400 if a required field is
+              missing, and 409 if the SKU already exists. The API does not create
+              suppliers yet, so add items with suppliers through the seed script.
+            </p>
+            <CodeBlock>{createItemExample}</CodeBlock>
+            <p className="text-muted-foreground leading-relaxed">
+              To add stock to an existing item, call the receive endpoint with its ID:
+            </p>
+            <CodeBlock>{receiveStockExample}</CodeBlock>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-xl font-semibold">2. Through the Seed Script</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Add an object to the <code>items</code> array in{" "}
+              <code>prisma/seed.ts</code>, including any suppliers, then run{" "}
+              <code>npm run db:seed</code>. The script deletes all existing items,
+              suppliers, and team members before it inserts the list, so use it for
+              resetting test data rather than adding to live data.
+            </p>
+            <CodeBlock>{seedItemExample}</CodeBlock>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-xl font-semibold">3. Adding a New Field</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              To store a new kind of data, edit the model in{" "}
+              <code>prisma/schema.prisma</code>, run <code>npm run db:push</code> to
+              update the database, then add the field to the route handlers in{" "}
+              <code>server/src/server.ts</code> and to the matching Angular model.
+            </p>
+            <CodeBlock>{schemaExample}</CodeBlock>
+          </div>
         </section>
 
         <section className="space-y-4">

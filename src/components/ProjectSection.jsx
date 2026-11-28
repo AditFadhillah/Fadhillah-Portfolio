@@ -101,8 +101,6 @@ export const ProjectSection = () => {
           {projects.map((project) => {
             const CardContent = (
               <>
-                <div className="h-2 bg-primary/60" />
-
                 <div className="px-6 pt-6">
                   {project.cardImage ? (
                     <img

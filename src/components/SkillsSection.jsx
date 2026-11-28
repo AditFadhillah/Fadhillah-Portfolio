@@ -56,6 +56,7 @@ const categories = ["all", "language", "frontend", "backend", "tools"];
 
 export const SkillsSection = () => {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [showAll, setShowAll] = useState(false);
 
   const filteredSkills = skills.filter(skill => 
     activeCategory === "all" || skill.category === activeCategory
@@ -71,7 +72,10 @@ export const SkillsSection = () => {
           {categories.map((category, key) => (
             <button 
               key={key}
-              onClick={() => setActiveCategory(category)}
+              onClick={() => {
+                setActiveCategory(category);
+                setShowAll(false);
+              }}
               className={cn(
                 "px-5 py-2 rounded-full transition-colors duration-300 capitalize",
                 activeCategory === category
@@ -84,30 +88,50 @@ export const SkillsSection = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredSkills.map((skills, key) => (
+        <div id="skills-grid" className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {filteredSkills.map((skill, index) => (
             <div 
-              key={key} 
-              className="bg-card p-4 rounded-lg shadow-xs card-hover"
+              key={skill.name}
+              className={cn(
+                "bg-card p-4 rounded-lg shadow-xs card-hover",
+                !showAll && index >= 4 && "hidden md:block",
+                !showAll && index >= 12 && "md:hidden lg:block",
+                !showAll && index >= 16 && "lg:hidden"
+              )}
             >
               <div className="text-left mb-3">
                 <h3 className="font-semibold text-base">
-                  {skills.name}
+                  {skill.name}
                 </h3>
               </div>
               <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
                 <div 
                   className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]"
-                  style={{ width: skills.level + "%"}}
+                  style={{ width: skill.level + "%"}}
                 />
               </div>
 
               <div className="text-right mt-1">
-                <span className="text-xs text-muted-foreground">{skills.level}%</span>
+                <span className="text-xs text-muted-foreground">{skill.level}%</span>
               </div>
             </div>
           ))}
         </div>
+        {filteredSkills.length > 4 && (
+          <button
+            type="button"
+            aria-controls="skills-grid"
+            aria-expanded={showAll}
+            onClick={() => setShowAll(!showAll)}
+            className={cn(
+              "cosmic-button mt-8",
+              filteredSkills.length <= 12 && "md:hidden",
+              filteredSkills.length <= 16 && "lg:hidden"
+            )}
+          >
+            {showAll ? "Show less" : "Show more"}
+          </button>
+        )}
       </div>
     </section>
   );
