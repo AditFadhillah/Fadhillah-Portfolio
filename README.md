@@ -37,6 +37,9 @@ The pipeline is defined in [deploy.yml](.github/workflows/deploy.yml) and has fo
 
 ## Development
 
+The contact form opens a prefilled draft in the visitor's configured email app.
+The visitor must send the email from that app; the website does not send it directly.
+
 This project uses two official Vite plugins for React, providing HMR and ESLint rules:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh

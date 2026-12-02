@@ -20,8 +20,8 @@ const skills = [
   { name: ".NET MAUI / XAML", level: 70, category: "frontend" },
   { name: "MVVM", level: 75, category: "frontend" },
   { name: "Angular", level: 70, category: "frontend" },
-  { name: "Angular Material", level: 70, category: "frontend" },
-  { name: "RxJS", level: 65, category: "frontend" },
+  // { name: "Angular Material", level: 70, category: "frontend" },
+  // { name: "RxJS", level: 65, category: "frontend" },
   { name: "Signals", level: 65, category: "frontend" },
 
   // backend and data skills

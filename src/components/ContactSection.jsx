@@ -6,10 +6,11 @@ export const ContactSection = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setTimeout(() => {
-      alert("Message sent successfully!");
-      e.target.reset();
-    }, 1500);
+    const formData = new FormData(e.currentTarget);
+    const subject = `Portfolio message from ${formData.get("name")}`;
+    const body = `Name: ${formData.get("name")}\nEmail: ${formData.get("email")}\n\n${formData.get("message")}`;
+    const mailto = `mailto:fadhillah.adit@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(mailto, "_self");
   }
   return (
     <section id="contact" className="py-24 px-4 relative bg-secondary/30">
@@ -127,9 +128,12 @@ export const ContactSection = () => {
                 "cosmic-button w-full flex items-center justify-center gap-2"
               )}
               >
-                Send Message
+                Open Email App
                 <Send size={16} />
               </button>
+              <p className="text-sm text-muted-foreground">
+                This opens your email app with a draft. You will need to send it there.
+              </p>
             </form>
           </div>
         </div>
