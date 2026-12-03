@@ -8,7 +8,7 @@ describe("skills expansion", () => {
 
     const fifthCard = screen.getByText("F#").closest(".card-hover");
     const thirteenthCard = screen.getByText(".NET MAUI / XAML").closest(".card-hover");
-    const seventeenthCard = screen.getByText("RxJS").closest(".card-hover");
+    const seventeenthCard = screen.getByText("FastAPI").closest(".card-hover");
     const button = screen.getByRole("button", { name: "Show more" });
 
     expect(fifthCard).toHaveClass("hidden", "md:block");

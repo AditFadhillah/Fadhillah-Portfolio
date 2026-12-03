@@ -40,7 +40,7 @@ describe("pages render", () => {
     window.history.pushState({}, "", "/Fadhillah-Portfolio/");
     render(<App />);
 
-    const card = screen.getByRole("link", { name: /OTOwave: Offline Audio Player/ });
+    const card = screen.getByRole("link", { name: /OTOwave: Audio Player/ });
     expect(within(card).getByRole("img")).toHaveAttribute(
       "src",
       "/Fadhillah-Portfolio/images/otowave/playerpage.png",
