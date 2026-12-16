@@ -290,6 +290,38 @@ export const NjordStreamProject = () => {
             detection and alert management.
           </p>
         </section>
+
+        <section className="space-y-6">
+          <h2 className="text-2xl font-bold">Tech Stack and Methodologies</h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="space-y-3">
+              <h3 className="text-xl font-semibold">Tech Stack</h3>
+              <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                <li><strong className="text-foreground">Language:</strong> Java 21, records and virtual threads; Java 17-compatible Flink job.</li>
+                <li><strong className="text-foreground">Backend and API:</strong> Spring Boot, Spring Web, Spring Kafka, REST and Springdoc OpenAPI / Swagger UI.</li>
+                <li><strong className="text-foreground">Messaging:</strong> Apache Kafka and Kafka UI.</li>
+                <li><strong className="text-foreground">Stream processing:</strong> Apache Flink DataStream API and Kafka connector.</li>
+                <li><strong className="text-foreground">Search and visualization:</strong> Elasticsearch and Kibana Maps.</li>
+                <li><strong className="text-foreground">Infrastructure and build:</strong> Docker Compose, Maven, Maven Wrapper and Make.</li>
+                <li><strong className="text-foreground">Testing:</strong> JUnit and AssertJ for parser and validation tests.</li>
+                <li><strong className="text-foreground">Data:</strong> Synthetic AIS CSVs and Danish Maritime Authority archive data.</li>
+                <li><strong className="text-foreground">Future persistence:</strong> PostgreSQL and PostGIS are configured for planned geofences and alerts.</li>
+              </ul>
+            </div>
+            <div className="space-y-3">
+              <h3 className="text-xl font-semibold">Methodologies</h3>
+              <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                <li><strong className="text-foreground">Event-driven architecture:</strong> Separate ingestion, messaging, processing and visualization stages.</li>
+                <li><strong className="text-foreground">Streaming and replay:</strong> Read large CSVs incrementally and replay records at configurable speeds.</li>
+                <li><strong className="text-foreground">Data quality:</strong> Validate vessel positions and route rejected rows to a dead-letter topic.</li>
+                <li><strong className="text-foreground">Event-time processing:</strong> Assign recorded timestamps and watermarks for out-of-order events.</li>
+                <li><strong className="text-foreground">Repeatable indexing:</strong> Use MMSI and timestamp as document IDs so duplicate replays overwrite matching positions.</li>
+                <li><strong className="text-foreground">Incremental validation:</strong> Test parsing and explore the end-to-end pipeline using small synthetic samples and bounded real-data replays.</li>
+                <li><strong className="text-foreground">Local observability:</strong> Inspect Kafka topics, Flink jobs, replay status and indexed positions through their respective interfaces.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );
