@@ -10,6 +10,7 @@ import { PartyGamesProject } from "./pages/PartyGamesProject";
 import { ChibotProject } from "./pages/ChibotProject";
 import { ShelfGuardProject } from "./pages/ShelfGuard";
 import { OTOwaveProject } from "./pages/OTOwave";
+import { NjordStreamProject } from "./pages/NjordStream";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -36,6 +37,7 @@ function App() {
           <Route path="projects/chibot" element={<ChibotProject />} />
           <Route path="projects/shelfguard" element={<ShelfGuardProject />} />
           <Route path="projects/otowave" element={<OTOwaveProject />} />
+          <Route path="projects/njordstream" element={<NjordStreamProject />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

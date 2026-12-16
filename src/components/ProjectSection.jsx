@@ -94,6 +94,17 @@ const projects = [
     cardImage: "/Fadhillah-Portfolio/images/otowave/playerpage.png",
     imageClassName: "object-contain p-4",
   },
+  {
+    id: 9,
+    title: "NjordStream: Maritime Data Streaming",
+    description:
+      "A local streaming pipeline that replays vessel positions and visualizes their movements on a map.",
+    tags: ["Java", "Spring Boot", "Kafka", "Flink", "Elasticsearch", "Kibana"],
+    demoURL: null,
+    gitURL: "https://github.com/AditFadhillah/NjordStream",
+    detailPath: "/projects/njordstream",
+    cardImage: "/Fadhillah-Portfolio/images/njordstream/showcase2.png",
+  },
 ];
 
 export const ProjectSection = () => {

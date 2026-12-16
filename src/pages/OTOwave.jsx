@@ -28,7 +28,7 @@ const features = [
     icon: Clock3,
     title: "Pick up where you left off",
     description:
-      "OTOwave remembers playback position for each track, so you can return to the right moment later.",
+      "Podcasts and audiobooks resume from their saved position, while music starts from the beginning when selected.",
   },
   {
     icon: Headphones,
@@ -40,7 +40,7 @@ const features = [
     icon: RotateCcw,
     title: "Playback your way",
     description:
-      "Adjust playback speed and repeat behavior to suit how you like to listen.",
+      "Adjust playback speed, repeat a playlist, and set an optional start time for a track.",
   },
   {
     icon: Timer,
@@ -63,7 +63,8 @@ const techStack = [
 const technicalHighlights = [
   "Built as an Android app with React Native and TypeScript.",
   "Keeps playback in the native audio service instead of tying it to a screen's lifecycle.",
-  "Uses Zustand for app state and MMKV for local persistence, including queue and playback progress.",
+  "Uses Zustand for app state and MMKV for local persistence, including the queue and playback progress.",
+  "Centralizes playback and queue decisions in a controller; the native player loads one track at a time.",
   "Works with audio files on the device; there is no account, streaming, or network dependency.",
 ];
 
@@ -167,7 +168,7 @@ export const OTOwaveProject = () => {
           <p className="leading-relaxed text-muted-foreground">
             OTOwave brings local audio, playlists, and playback controls
             together in one focused Android app. It is designed for listening
-            to files on your device, remembering where you stopped, and
+            to files on your device, resuming podcasts and audiobooks, and
             continuing playback from notification or lock-screen controls.
             There is no account, streaming, or network access.
           </p>
@@ -220,9 +221,10 @@ export const OTOwaveProject = () => {
           <h2 className="text-2xl font-bold">Project Status</h2>
           <p className="leading-relaxed text-muted-foreground">
             The Android app includes local audio import, queue and playlist
-            management, per-track resume positions, playback speed, a sleep
-            timer, and notification controls. OTOwave is still in development,
-            with more refinement and testing ahead.
+            management, recent listening history, saved positions for podcasts
+            and audiobooks, custom start times, a sleep timer, and notification
+            controls. OTOwave is still in development, with more refinement and
+            testing ahead.
           </p>
         </section>
       </div>

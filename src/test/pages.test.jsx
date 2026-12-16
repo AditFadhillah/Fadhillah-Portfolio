@@ -62,4 +62,37 @@ describe("pages render", () => {
     }
     scrollTo.mockRestore();
   });
+
+  it("links NjordStream to its project page and displays its screenshots", () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    window.history.pushState({}, "", "/Fadhillah-Portfolio/");
+    render(<App />);
+
+    const card = screen.getByRole("link", { name: /NjordStream: Maritime Data Streaming/ });
+    expect(within(card).getByRole("img")).toHaveAttribute(
+      "src",
+      "/Fadhillah-Portfolio/images/njordstream/showcase2.png",
+    );
+    fireEvent.click(card);
+
+    expect(screen.getByRole("heading", { name: "NjordStream", level: 1 })).toBeInTheDocument();
+    for (const [label, filename] of [
+      ["Kibana map showing vessel movements around Denmark", "showcase2.png"],
+      ["Swagger interface showing AIS replay API controls", "server.png"],
+      ["Kibana map showing three vessels in different colours", "showcase1.png"],
+      ["Kafka UI showing the local broker", "apache_kafka.png"],
+      ["Flink dashboard showing the running AIS processing job", "apache_flink.png"],
+      ["Kibana data view for indexed AIS positions", "NjordStream_data_1.png"],
+    ]) {
+      expect(screen.getByRole("img", { name: label })).toHaveAttribute(
+        "src",
+        `/Fadhillah-Portfolio/images/njordstream/${filename}`,
+      );
+    }
+    expect(screen.queryByText("Screenshot Placeholder")).not.toBeInTheDocument();
+    expect(screen.getByText(/forBoundedOutOfOrderness/)).toBeInTheDocument();
+    expect(screen.getByText(/long replayGapMillis/)).toBeInTheDocument();
+    expect(screen.queryByText(/historical/i)).not.toBeInTheDocument();
+    scrollTo.mockRestore();
+  });
 });
