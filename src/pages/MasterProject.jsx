@@ -59,7 +59,7 @@ export const MasterProject = () => {
               Source Code
             </a>
             <a
-              href="/Fadhillah-Portfolio/pdfs/Master_Thesis_FEDT.pdf"
+              href="/Fadhillah-Portfolio/pdfs/Master_s_Thesis%20(12).pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="cosmic-button"

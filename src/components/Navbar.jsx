@@ -1,14 +1,26 @@
 import React, { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react"; // Assuming you have lucide-react installed
+import { Link } from "react-router-dom";
 
 const navItems = [
   { name: "Home", href: "#hero" },
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
+  { name: "Papers", to: "/papers" },
   { name: "Contact", href: "#contact" },
 ];
+
+const NavItem = ({ item, onClick }) => {
+  const className = "text-foreground/80 hover:text-primary transition-colors duration-300";
+
+  return item.to ? (
+    <Link to={item.to} className={className} onClick={onClick}>{item.name}</Link>
+  ) : (
+    <a href={item.href} className={className} onClick={onClick}>{item.name}</a>
+  );
+};
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,14 +52,8 @@ export const Navbar = () => {
 
         {/* desktop nav */}
         <div className="hidden md:flex items-center space-x-8">
-          {navItems.map((item, key) => (
-            <a
-              key={key}
-              href={item.href}
-              className="text-foreground/80 hover:text-primary transition-colors duration-300"
-            >
-              {item.name}
-            </a>
+          {navItems.map((item) => (
+            <NavItem key={item.name} item={item} />
           ))}
         </div>
 
@@ -69,15 +75,8 @@ export const Navbar = () => {
           )}
         >
           <div className="flex flex-col space-y-8 text-xl">
-            {navItems.map((item, key) => (
-              <a
-                key={key}
-                href={item.href}
-                className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {item.name}
-              </a>
+            {navItems.map((item) => (
+              <NavItem key={item.name} item={item} onClick={() => setIsMenuOpen(false)} />
             ))}
           </div>
         </div>

@@ -11,6 +11,7 @@ import { ChibotProject } from "./pages/ChibotProject";
 import { ShelfGuardProject } from "./pages/ShelfGuard";
 import { OTOwaveProject } from "./pages/OTOwave";
 import { NjordStreamProject } from "./pages/NjordStream";
+import { Papers } from "./pages/Papers";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -29,6 +30,7 @@ function App() {
         <ScrollToTop />
         <Routes>
           <Route index element={<Home />} />
+          <Route path="papers" element={<Papers />} />
           <Route path="projects/master" element={<MasterProject />} />
           <Route path="projects/bachelor" element={<BachelorProject />} />
           <Route path="projects/puk" element={<PukProject />} />

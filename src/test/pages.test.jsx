@@ -12,6 +12,8 @@ import { SecoProject } from "../pages/SecoProject";
 import { PartyGamesProject } from "../pages/PartyGamesProject";
 import { ChibotProject } from "../pages/ChibotProject";
 import { ShelfGuardProject } from "../pages/ShelfGuard";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 
 const pages = [
   ["Home", Home],
@@ -33,6 +35,53 @@ describe("pages render", () => {
       );
       expect(container.textContent.trim().length).toBeGreaterThan(0);
     });
+  });
+
+  it("navigates to the papers page and links each report to its PDF and project", () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    window.history.pushState({}, "", "/Fadhillah-Portfolio/");
+    render(<App />);
+
+    fireEvent.click(screen.getAllByRole("link", { name: "Papers" })[0]);
+    expect(screen.getByRole("heading", { name: "Papers & Reports", level: 1 })).toBeInTheDocument();
+
+    const articles = screen.getAllByRole("article");
+    expect(articles).toHaveLength(4);
+    for (const [index, credit] of [
+      [0, "Advisor: Valkyrie Savage"],
+      [1, "Supervisor: Thomas Troels Hildebrandt"],
+      [2, "Professor: Pernille Bjørn"],
+      [3, "Professor: Robert Glück"],
+    ]) {
+      expect(within(articles[index]).getByText(credit)).toBeInTheDocument();
+    }
+    for (const [index, filename, projectPath] of [
+      [0, "Master_s_Thesis%20(12).pdf", "master"],
+      [1, "bachelor-report.pdf", "bachelor"],
+      [2, "PUK___PyMon_v2.pdf", "puk"],
+    ]) {
+      const article = within(articles[index]);
+      expect(article.getByRole("link", { name: "Read PDF" })).toHaveAttribute(
+        "href", `${import.meta.env.BASE_URL}pdfs/${filename}`,
+      );
+      expect(existsSync(resolve("public", "pdfs", decodeURIComponent(filename)))).toBe(true);
+      expect(article.getByRole("link", { name: "View project" })).toHaveAttribute(
+        "href", `/Fadhillah-Portfolio/projects/${projectPath}`,
+      );
+    }
+
+    const patReport = within(articles[3]);
+    expect(patReport.getByRole("heading", { name: "Discrete Simulation of Kinematic Motions in Janus" })).toBeInTheDocument();
+    expect(patReport.getByText("Course project report · 2025")).toBeInTheDocument();
+    expect(patReport.getByRole("link", { name: "Read PDF" })).toHaveAttribute(
+      "href", `${import.meta.env.BASE_URL}pdfs/PAT_Project.pdf`,
+    );
+    expect(existsSync(resolve("public", "pdfs", "PAT_Project.pdf"))).toBe(true);
+    expect(patReport.queryByRole("link", { name: "View project" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("link", { name: "Back to Portfolio" }));
+    expect(screen.getByRole("heading", { name: /Featured Projects/i })).toBeInTheDocument();
+    scrollTo.mockRestore();
   });
 
   it("links the OTOwave card to its project page and displays its screenshots", () => {
