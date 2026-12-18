@@ -38,9 +38,12 @@ The pipeline is defined in [deploy.yml](.github/workflows/deploy.yml) and has fo
 ## Development
 
 The Papers & Reports page is available at `/papers`. To add an entry, add its
-metadata, summary, tags, PDF filename, optional academic credit, and optional
+metadata, summary, tags, PDF filename, optional course, academic credit, and
 project route to the `papers` array in `src/pages/Papers.jsx`, and place the PDF
-in `public/pdfs/`. The page uses Vite's base URL so PDF links work on GitHub Pages.
+in `public/pdfs/`. Include the structured `citationAuthors` (given and family
+names), sentence-case `citationTitle`, and a unique `citationKey` for the APA,
+MLA, and BibTeX citation options. The page uses Vite's base URL so PDF links work
+on GitHub Pages. Visitors can open the citation options with "Cite" on each card.
 
 The contact form opens a prefilled draft in the visitor's configured email app.
 The visitor must send the email from that app; the website does not send it directly.

@@ -46,12 +46,13 @@ describe("pages render", () => {
     expect(screen.getByRole("heading", { name: "Papers & Reports", level: 1 })).toBeInTheDocument();
 
     const articles = screen.getAllByRole("article");
-    expect(articles).toHaveLength(4);
+    expect(articles).toHaveLength(5);
     for (const [index, credit] of [
       [0, "Advisor: Valkyrie Savage"],
       [1, "Supervisor: Thomas Troels Hildebrandt"],
       [2, "Professor: Pernille Bjørn"],
       [3, "Professor: Robert Glück"],
+      [4, "Professors: Daniel Ashbrook and Valkyrie Savage"],
     ]) {
       expect(within(articles[index]).getByText(credit)).toBeInTheDocument();
     }
@@ -73,11 +74,56 @@ describe("pages render", () => {
     const patReport = within(articles[3]);
     expect(patReport.getByRole("heading", { name: "Discrete Simulation of Kinematic Motions in Janus" })).toBeInTheDocument();
     expect(patReport.getByText("Course project report · 2025")).toBeInTheDocument();
+    expect(patReport.getByText("Course: Program Analysis and Transformation (PAT)")).toBeInTheDocument();
+    expect(patReport.getByText("·")).toHaveAttribute("aria-hidden", "true");
     expect(patReport.getByRole("link", { name: "Read PDF" })).toHaveAttribute(
       "href", `${import.meta.env.BASE_URL}pdfs/PAT_Project.pdf`,
     );
     expect(existsSync(resolve("public", "pdfs", "PAT_Project.pdf"))).toBe(true);
     expect(patReport.queryByRole("link", { name: "View project" })).not.toBeInTheDocument();
+
+    expect(within(articles[2]).getByText("Course: Project Outside of Course Scope (PUK)")).toBeInTheDocument();
+    const uitReport = within(articles[4]);
+    expect(uitReport.getByRole("heading", { name: "Metamaterial Visual Output" })).toBeInTheDocument();
+    expect(uitReport.getByText("Course: User Interface Technology")).toBeInTheDocument();
+    expect(uitReport.getByText("Course project report · 2025")).toBeInTheDocument();
+    expect(uitReport.getByRole("link", { name: "Read PDF" })).toHaveAttribute(
+      "href", `${import.meta.env.BASE_URL}pdfs/UITProjekt.pdf`,
+    );
+    expect(existsSync(resolve("public", "pdfs", "UITProjekt.pdf"))).toBe(true);
+
+    expect(uitReport.queryByRole("dialog")).not.toBeInTheDocument();
+    const citeButton = uitReport.getByRole("button", { name: "Cite" });
+    expect(citeButton).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(citeButton);
+    expect(citeButton).toHaveAttribute("aria-expanded", "true");
+    const uitDialog = within(uitReport.getByRole("dialog", { name: "Cite Metamaterial Visual Output" }));
+    const uitCitation = uitDialog.getByRole("textbox", { name: "Citation (select and copy)" });
+    expect(uitCitation).toHaveValue(
+      "Fadhillah, A., Shannon, D., & Davidsen, N. T. (2025). Metamaterial visual output [Course project report, University of Copenhagen].",
+    );
+    fireEvent.change(uitDialog.getByRole("combobox", { name: "Citation format" }), { target: { value: "MLA" } });
+    expect(uitCitation).toHaveValue(
+      'Fadhillah, Aditya, et al. "Metamaterial Visual Output." University of Copenhagen, 2025. Course project report.',
+    );
+    fireEvent.change(uitDialog.getByRole("combobox", { name: "Citation format" }), { target: { value: "BibTeX" } });
+    expect(uitCitation).toHaveValue(
+      "@misc{fadhillah2025metamaterial,\n  author = {Fadhillah, Aditya and Shannon, David and Davidsen, Nana Thostrup},\n  title = {Metamaterial Visual Output},\n  year = {2025},\n  note = {Course project report, University of Copenhagen}\n}",
+    );
+    fireEvent.keyDown(uitCitation, { key: "Escape" });
+    expect(uitReport.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(citeButton).toHaveFocus();
+    fireEvent.click(citeButton);
+    expect(uitReport.getByRole("combobox", { name: "Citation format" })).toHaveValue("BibTeX");
+    fireEvent.click(uitReport.getByRole("button", { name: "Close" }));
+    expect(uitReport.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(patReport.getByRole("button", { name: "Cite" }));
+    expect(patReport.getByRole("combobox", { name: "Citation format" })).toHaveValue("APA");
+    const bachelorReport = within(articles[1]);
+    fireEvent.click(bachelorReport.getByRole("button", { name: "Cite" }));
+    expect(bachelorReport.getByRole("textbox", { name: "Citation (select and copy)" })).toHaveValue(
+      "Fadhillah, A., & Frølund Schaltz, N. (2024). Development of a task list application for nursing home caregivers using DCR graphs [Bachelor's thesis, University of Copenhagen].",
+    );
 
     fireEvent.click(screen.getByRole("link", { name: "Back to Portfolio" }));
     expect(screen.getByRole("heading", { name: /Featured Projects/i })).toBeInTheDocument();
